@@ -1,0 +1,219 @@
+@font-face {
+  font-family: 'Comic Relief';
+  src: url('./fonts/ComicRelief-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Comic Relief';
+  src: url('./fonts/ComicRelief-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #2a211c;
+  --paper: #f1e6cc;
+  --card: #fbf6ea;
+  --red: #b8232f;
+  --gold: #e2ab2f;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--paper);
+}
+
+body {
+  font-family: 'Comic Relief', 'Comic Sans MS', 'Chalkboard SE', cursive;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 14px 18px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: rgba(241, 230, 204, 0.55);
+}
+
+.hidden {
+  display: none;
+}
+
+/* A box drawn by hand: uneven corner radii and an offset ink shadow. */
+.card {
+  max-width: 430px;
+  margin: auto;
+  padding: 20px 24px 22px;
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  background: var(--card);
+  box-shadow: 4px 5px 0 rgba(42, 33, 28, 0.85);
+  transform: rotate(-0.8deg);
+  line-height: 1.4;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  color: var(--red);
+  font-size: 2.6rem;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+
+.card p {
+  margin: 0.4rem 0;
+}
+
+.how {
+  margin: 0.8rem 0 1rem;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+}
+
+.how li {
+  margin: 0.3rem 0;
+}
+
+.btn {
+  display: block;
+  margin: 0.9rem auto 0.2rem;
+  padding: 0.55rem 1.5rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px 225px 18px 255px / 255px 18px 225px 18px;
+  background: var(--gold);
+  box-shadow: 3px 4px 0 var(--ink);
+  color: var(--ink);
+  font: 700 1.25rem 'Comic Relief', 'Comic Sans MS', cursive;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #eebd45;
+}
+
+.btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.small {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  text-align: center;
+}
+
+/* Receipt with a torn, zig-zag bottom edge. */
+.receipt-wrap {
+  margin: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+  transform: rotate(1.2deg);
+}
+
+.receipt {
+  width: min(330px, 88vw);
+  padding: 18px 22px 40px;
+  box-sizing: border-box;
+  background: #fffdf6;
+  font-size: 0.98rem;
+  --zig: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+  -webkit-mask: var(--zig);
+  mask: var(--zig);
+}
+
+.receipt h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.receipt table {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-collapse: collapse;
+}
+
+.receipt td {
+  padding: 4px 0;
+  border-bottom: 1.5px dotted rgba(42, 33, 28, 0.35);
+  vertical-align: top;
+}
+
+.receipt td.v {
+  padding-left: 0.6rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.receipt td .q {
+  opacity: 0.65;
+  font-size: 0.85rem;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  padding-top: 0.4rem;
+  border-top: 2.5px dashed var(--ink);
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+#verdict {
+  margin: 0.8rem 0 0.3rem;
+  color: var(--red);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+.signed {
+  margin: 0.4rem 0 0;
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.signed svg {
+  vertical-align: middle;
+}
+
+.mute {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+  padding: 0.3rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 18px 120px 18px 120px / 120px 18px 120px 18px;
+  background: var(--card);
+  color: var(--ink);
+  font: 700 0.85rem 'Comic Relief', 'Comic Sans MS', cursive;
+  cursor: pointer;
+}
